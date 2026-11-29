@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T05:02:18.863260+08:00",
+  "checkedAt": "2026-11-29T11:47:58.634985+08:00",
   "status": "degraded",
   "mode": "unavailable",
   "missingDraws": [
@@ -66,7 +66,14 @@
   ],
   "conflicts": [],
   "notes": [
-    "PCSO unavailable: HTTPError 403"
+    "PCSO unavailable: HTTPError 403",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-22-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-23-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-24-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-25-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-26-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-27-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/11/pcso-lotto-result-today-november-28-2026.html: HTTPError"
   ],
   "latestByGame": {
     "ultra": "2026-11-03",
