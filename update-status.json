@@ -1,17 +1,9 @@
 {
-  "checkedAt": "2026-12-07T12:20:41.815603+08:00",
+  "checkedAt": "2026-12-08T11:01:59.612499+08:00",
   "status": "degraded",
   "mode": "unavailable",
   "missingDraws": [
     {
-      "date": "2026-11-30",
-      "game": "grand"
-    },
-    {
-      "date": "2026-11-30",
-      "game": "mega"
-    },
-    {
       "date": "2026-12-01",
       "game": "lotto"
     },
@@ -62,11 +54,22 @@
     {
       "date": "2026-12-06",
       "game": "ultra"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "grand"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "mega"
     }
   ],
   "conflicts": [],
   "notes": [
-    "PCSO unavailable: HTTPError 403"
+    "PCSO unavailable: HTTPError 403",
+    "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-1-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-2-2026.html: HTTPError",
+    "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-7-2026.html: HTTPError"
   ],
   "latestByGame": {
     "ultra": "2026-11-03",
