@@ -1,17 +1,9 @@
 {
-  "checkedAt": "2026-12-09T08:10:09.681484+08:00",
+  "checkedAt": "2026-12-10T12:17:45.582776+08:00",
   "status": "degraded",
   "mode": "unavailable",
   "missingDraws": [
     {
-      "date": "2026-12-02",
-      "game": "grand"
-    },
-    {
-      "date": "2026-12-02",
-      "game": "mega"
-    },
-    {
       "date": "2026-12-03",
       "game": "lotto"
     },
@@ -62,6 +54,14 @@
     {
       "date": "2026-12-08",
       "game": "ultra"
+    },
+    {
+      "date": "2026-12-09",
+      "game": "grand"
+    },
+    {
+      "date": "2026-12-09",
+      "game": "mega"
     }
   ],
   "conflicts": [],
