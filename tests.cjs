@@ -9,6 +9,8 @@ for(const [g,max] of Object.entries({ultra:58,grand:55,super:49,mega:45,lotto:42
     assert.ok(a.p===null||(a.p>=0&&a.p<=1));
     assert.equal(a.picks.length,5);assert.ok(a.maxOverlap<=2);for(const p of a.picks)assert.ok(!(config.sets[g]||[]).some(c=>c.slice().sort((a,b)=>a-b).join()===p.c.join()));
     for(const p of a.picks){assert.equal(new Set(p.c).size,6);assert.ok(p.c.every(n=>Number.isInteger(n)&&n>=1&&n<=max));}
+    assert.ok(a.profile&&Number.isFinite(a.profile.avgSum)&&a.profile.topNumbers.length===3);
+    if(a.n)assert.ok(a.picks[0].pc>=2&&a.picks[0].pc<=3,'first option respects personal-number preference');
     assert.deepEqual(a.picks,Engine.analyze(draws,g,config,new Set(config.personal)).picks);
   }
 }
@@ -42,6 +44,14 @@ const altered=history.map(d=>({...d,numbers:d.numbers.slice()}));altered[27].num
 const changed=Engine.analyze(altered,'super',config,new Set());
 assert.deepEqual(audit.bt.strategies.map(s=>s.trace.at(-1).line),changed.bt.strategies.map(s=>s.trace.at(-1).line),'held-out result must not change the line tested against it');
 assert.notEqual(audit.seed,changed.seed,'corrected numbers invalidate suggestions');
+assert.equal(Engine.version,'3.0');
+assert.equal(audit.profile.topNumbers.join(),'1,2,3');
+assert.ok(audit.picks[0].c.filter(n=>n<=6).length>=4,'repeated results influence the archive-fit line');
+const shifted=history.map(d=>({...d,numbers:[25,26,27,28,29,30]}));
+const shiftedAudit=Engine.analyze(shifted,'super',config,new Set());
+assert.equal(shiftedAudit.profile.topNumbers.join(),'25,26,27');
+assert.ok(shiftedAudit.picks[0].c.filter(n=>n>=25&&n<=30).length>=4);
+assert.notDeepEqual(shiftedAudit.picks.map(p=>p.c),audit.picks.map(p=>p.c),'changed history changes the selection');
 const messy=Engine.analyze([...history,history[0],{game:'super',date:'2026-02-30',numbers:[1,2,3,4,5,6]}],'super',config,new Set());
 assert.equal(messy.n,28);assert.equal(messy.quality.duplicates,1);assert.equal(messy.quality.invalid,1);
 const repriced=structuredClone(config);repriced.prizeEst.super[3]=999;
