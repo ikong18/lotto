@@ -70,7 +70,7 @@ def merge_results(document, incoming):
     merged = {**document, 'draws': sorted(rows.values(), key=lambda d: (d['date'], d['game']))}
     return merged
 
-def collect_results(old, now, fetch=None, force_fallback=False):
+def collect_results(old, now, fetch=None, force_fallback=False, days=7):
     from result_sources import fetch_text, expected_draws, fallback_results, same_result
     fetch=fetch or fetch_text; notes=[]; primary=[]
     if not force_fallback:
@@ -78,7 +78,7 @@ def collect_results(old, now, fetch=None, force_fallback=False):
         except Exception as error: notes.append('PCSO unavailable: '+type(error).__name__+(' '+str(error.code) if hasattr(error,'code') else ''))
     existing={(r['date'],r['game']):r for r in old['draws']}
     official={(r['date'],r['game']):r for r in primary}
-    expected=expected_draws(now)
+    expected=expected_draws(now,days=days)
     missing=expected-(existing.keys()|official.keys())
     dates={datetime.fromisoformat(k[0]).date() for k in missing}
     if not primary:
@@ -113,12 +113,14 @@ def main():
     ap.add_argument('--output',type=Path,default=Path('results.json'))
     ap.add_argument('--status',type=Path,default=Path('update-status.json'))
     ap.add_argument('--force-fallback',action='store_true',help='Test public-source agreement without contacting PCSO')
+    ap.add_argument('--backfill-days',type=int,default=7,help='Check scheduled draws this many days back (default 7; use e.g. 60 after an outage)')
     ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
+    if not 1<=args.backfill_days<=366:ap.error('--backfill-days must be between 1 and 366')
     old=json.loads(args.output.read_text());now=datetime.now(PH)
     if args.html:
         notes=[];incoming=parse_results(args.html.read_text(),today=now.date(),skipped=notes)
         merged=merge_results(old,incoming);health=None
-    else:merged,health=collect_results(old,now,force_fallback=args.force_fallback)
+    else:merged,health=collect_results(old,now,force_fallback=args.force_fallback,days=args.backfill_days)
     if merged!=old:merged['updatedAt']=now.isoformat()
     if not args.dry_run:
         if merged!=old:atomic_json(args.output,merged)

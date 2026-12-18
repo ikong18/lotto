@@ -49,7 +49,8 @@ def parse_fallback(html, day, provider, url):
         text=' '.join(re.sub(r'<[^>]*>',' ',heading[1]).split())
         if not re.search(rf'\b{MONTHS[day.month-1]}\s+0?{day.day},?\s+{day.year}\b',text,re.I):return []
         for cells in parser.rows:
-            if len(cells)!=4:continue
+            # Current pages add a trailing "vs last draw" column; older ones had four columns.
+            if len(cells)<4:continue
             digits=re.findall(r'\d+',cells[1])
             if len(digits)==1 and len(digits[0])==12:digits=[digits[0][i:i+2] for i in range(0,12,2)]
             winner=re.match(r'^\s*(\d[\d,]*)\b',cells[3])
@@ -68,7 +69,7 @@ def parse_fallback(html, day, provider, url):
                 except ValueError:continue
                 if header_date==day:group=cells[0]
             elif group:
-                labels={'winning numbers':'numbers','winning combination':'numbers','jackpot prize':'jackpot','jackpot winner(s)':'winners'}
+                labels={'winning numbers':'numbers','winning combination':'numbers','jackpot prize':'jackpot','estimated jackpot':'jackpot','jackpot winner(s)':'winners'}
                 k=labels.get(cells[0].lower())
                 if k:values[k]=cells[1]
         finish()
