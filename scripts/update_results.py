@@ -1,15 +1,26 @@
 """Import validated major-game results from PCSO; preserve historical metadata."""
 import argparse
-from datetime import date, datetime
+from datetime import date, datetime, time as daytime
 from html.parser import HTMLParser
 import json
 import math
 from pathlib import Path
 import re
+import time as clock
+
+from result_sources import PH
 
 SOURCE = 'https://www.pcso.gov.ph/SearchLottoResult.aspx'
 GAMES = {'6/58': ('ultra', 58), '6/55': ('grand', 55), '6/49': ('super', 49),
          '6/45': ('mega', 45), '6/42': ('lotto', 42)}
+
+# Evening publication watch (Philippine time). The 9 PM draw results normally appear 9:30-9:45 PM;
+# the grace period ends at 9:45 PM, and a watch started during the window stops by 11:00 PM.
+WATCH_START = daytime(20, 30)
+PUBLISHED_FROM = daytime(21, 45)
+WATCH_END = daytime(23, 0)
+POLL_SECONDS = 120
+STATUS_HEARTBEAT_MINUTES = 60
 
 class Rows(HTMLParser):
     def __init__(self):
@@ -104,30 +115,74 @@ def collect_results(old, now, fetch=None, force_fallback=False, days=7):
             'latestByGame':{g:max((r['date'] for r in merged['draws'] if r['game']==g),default=None) for g,_ in GAMES.values()}}
     return merged,health
 
+def status_signature(health):
+    return {key: value for key, value in health.items() if key != 'checkedAt'}
+
+def should_write_status(previous, current, now, heartbeat_minutes=STATUS_HEARTBEAT_MINUTES):
+    """Skip checkedAt-only rewrites so frequent checks do not create commit noise.
+
+    A changed status (mode, missing draws, conflicts, notes, latest dates) is always written.
+    An unchanged healthy status is refreshed at most once per heartbeat interval.
+    """
+    if previous is None or status_signature(previous) != status_signature(current): return True
+    try: age = (now - datetime.fromisoformat(previous['checkedAt'])).total_seconds()
+    except (KeyError, TypeError, ValueError): return True
+    return age >= heartbeat_minutes * 60 or age < 0
+
+def watch_should_continue(now, health):
+    """Whether an evening watch should poll again after a check at `now` (aware datetime).
+
+    Before 9:45 PM the expected set still belongs to the previous day, so even an `ok`
+    status is not evidence that tonight's draws are in. From 9:45 PM onward `ok` ends the
+    watch; conflicts end it immediately; otherwise poll until WATCH_END.
+    """
+    local = now.astimezone(PH)
+    at = local.time()
+    if not (WATCH_START <= at < WATCH_END): return False
+    if health.get('conflicts'): return False
+    if health.get('status') == 'ok': return at < PUBLISHED_FROM
+    return True
+
+def watch_sleep_seconds(now, poll_seconds=POLL_SECONDS):
+    local = now.astimezone(PH)
+    until_end = (datetime.combine(local.date(), WATCH_END, tzinfo=PH) - local).total_seconds()
+    return max(1, min(poll_seconds, until_end))
+
 def atomic_json(path, value):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
 
 def main():
-    from result_sources import PH
     ap=argparse.ArgumentParser();ap.add_argument('--html',type=Path)
     ap.add_argument('--output',type=Path,default=Path('results.json'))
     ap.add_argument('--status',type=Path,default=Path('update-status.json'))
     ap.add_argument('--force-fallback',action='store_true',help='Test public-source agreement without contacting PCSO')
     ap.add_argument('--backfill-days',type=int,default=7,help='Check scheduled draws this many days back (default 7; use e.g. 60 after an outage)')
+    ap.add_argument('--watch-evening',action='store_true',help='During the 8:30-11:00 PM Philippine window, poll until the evening draws are verified or 11:00 PM')
+    ap.add_argument('--poll-seconds',type=int,default=POLL_SECONDS,help='Seconds between evening watch polls (default 120)')
     ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
     if not 1<=args.backfill_days<=366:ap.error('--backfill-days must be between 1 and 366')
-    old=json.loads(args.output.read_text());now=datetime.now(PH)
-    if args.html:
-        notes=[];incoming=parse_results(args.html.read_text(),today=now.date(),skipped=notes)
-        merged=merge_results(old,incoming);health=None
-    else:merged,health=collect_results(old,now,force_fallback=args.force_fallback,days=args.backfill_days)
+    if not 15<=args.poll_seconds<=900:ap.error('--poll-seconds must be between 15 and 900')
+    old=json.loads(args.output.read_text())
+    merged,health=old,None
+    while True:
+        now=datetime.now(PH)
+        if args.html:
+            notes=[];incoming=parse_results(args.html.read_text(),today=now.date(),skipped=notes)
+            merged=merge_results(old,incoming);health=None
+        else:merged,health=collect_results(old,now,force_fallback=args.force_fallback,days=args.backfill_days)
+        if args.html or not (args.watch_evening and not args.dry_run and watch_should_continue(now,health)):break
+        missing=', '.join(f"{m['date']} {m['game']}" for m in health['missingDraws']) or 'none'
+        print(f"[{now.astimezone(PH):%H:%M} PH] {health['status']} · missing: {missing} · next check in {watch_sleep_seconds(now,args.poll_seconds)}s",flush=True)
+        clock.sleep(watch_sleep_seconds(now,args.poll_seconds))
     if merged!=old:merged['updatedAt']=now.isoformat()
     if not args.dry_run:
         if merged!=old:atomic_json(args.output,merged)
-        if health:atomic_json(args.status,health)
+        if health:
+            previous=json.loads(args.status.read_text()) if args.status.exists() else None
+            if should_write_status(previous,health,now):atomic_json(args.status,health)
     print(f"Draws retained: {len(merged['draws'])}; latest {max(d['date'] for d in merged['draws'])}")
     if health:
         print(json.dumps(health,indent=2))
-        if health['status']!='ok':raise SystemExit(1)
+        if health.get('conflicts'):raise SystemExit(2)  # conflicting sources need attention; pending draws do not fail the run
 
 if __name__=='__main__':main()

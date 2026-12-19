@@ -1,12 +1,23 @@
 name: Update lotto results
 on:
   schedule:
-    # 9:20, 10:20, 11:20 PM and 7:20 AM Philippine time.
-    - cron: '20 13,14,15,23 * * *'
+    # Philippine time is UTC+8. Every 10 minutes through the 8:00-11:50 PM window.
+    # A scheduled run that starts between 8:30 PM and 11:00 PM keeps polling every
+    # two minutes until that evening's draws are verified, or until 11:00 PM, so one
+    # on-time start covers publication (~9:30-9:45 PM) even if later cron slots are late.
+    - cron: '*/10 12-15 * * *'
+    # Catch-up checks at 7:20 AM, 10:20 AM and 2:20 PM Philippine time if the evening
+    # run was not delivered or all public sources were down.
+    - cron: '20 23,2,6 * * *'
   workflow_dispatch:
+    inputs:
+      watch:
+        description: 'Keep polling until evening results are verified (for external cron triggers)'
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ['scripts/update_results.py', 'scripts/result_sources.py', 'scripts/weekly_plan.py', '.github/workflows/update.yml']
+    paths: ['scripts/update_results.py', 'scripts/result_sources.py', 'scripts/weekly_plan.py', 'scripts/report_status.py', '.github/workflows/update.yml']
 permissions:
   contents: write
 concurrency:
@@ -15,7 +26,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # A watched evening run may poll from 8:30 PM until 11:00 PM Philippine time.
+    timeout-minutes: 210
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +43,19 @@ jobs:
       - name: Fetch official results
         id: results
         continue-on-error: true
-        run: python scripts/update_results.py
+        env:
+          WATCH_EVENING: ${{ github.event_name == 'schedule' || inputs.watch }}
+        run: |
+          if [ "$WATCH_EVENING" = "true" ]; then
+            python scripts/update_results.py --watch-evening
+          else
+            python scripts/update_results.py
+          fi
+      - name: Show source status
+        if: always()
+        env:
+          RESULTS_STEP: ${{ steps.results.outcome }}
+        run: python scripts/report_status.py
       - name: Commit updated results
         run: |
           if [ -n "$(git status --porcelain -- results.json update-status.json weekly-plan.json plans/)" ]; then

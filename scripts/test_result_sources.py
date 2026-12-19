@@ -4,8 +4,8 @@ import copy
 import json
 from urllib.error import HTTPError
 import unittest
-from result_sources import parse_fallback,corroborate,urls_for,expected_draws,PH
-from update_results import collect_results,SOURCE
+from result_sources import parse_fallback,corroborate,urls_for,expected_draws,PH,PCSOTODAY as PCSOTODAY_PROVIDER
+from update_results import collect_results,SOURCE,should_write_status,watch_should_continue,watch_sleep_seconds
 
 DAY=date(2026,11,1)
 TAYO='''<h1>Lotto results for Sunday, November 1, 2026</h1><table>
@@ -19,6 +19,12 @@ TAYO_5COL='''<h1>Lotto results for Sunday, November 1, 2026</h1><table>
 SUMMIT='''<table><tr><th>Ultra Lotto 6/58</th><th>November 1, 2026</th></tr>
 <tr><td>Winning Numbers</td><td>14-34-54-18-05-46</td></tr><tr><td>Jackpot Prize</td><td>₱468,922,422.10</td></tr><tr><td>Jackpot Winner(s)</td><td>0</td></tr></table>
 <table><tr><th>Super Lotto 6/49</th><th>November 1, 2026</th></tr><tr><td>Winning Numbers</td><td>44-16-40-19-27-32</td></tr><tr><td>Jackpot Prize</td><td>₱78,612,615.50</td></tr><tr><td>Jackpot Winner(s)</td><td>0</td></tr></table>'''
+PCSOTODAY='''<h1>PCSO Lotto Result November 1, 2026 – 6/58, 6/45, 4D, Swertres, EZ2</h1>
+<table><thead><tr><th>Game</th><th>Winning numbers</th><th class="r">Jackpot / prize</th><th class="r">Winners</th><th>Status</th></tr></thead><tbody>
+<tr><td><a href="https://lottopcsotoday.com/ultra-lotto-6-58-results/">Ultra Lotto 6/58</a></td><td><span class="p3-balls"><span class="p3-b sm d1">14</span><span class="p3-b sm d3">34</span><span class="p3-b sm d5">54</span><span class="p3-b sm d1">18</span><span class="p3-b sm d0">05</span><span class="p3-b sm d4">46</span></span></td><td class="r num">₱468,922,422.10</td><td class="r num">0</td><td><span class="p3-pill p3-roll">Rolled over</span></td></tr>
+<tr><td><a href="https://lottopcsotoday.com/super-lotto-6-49-results/">Super Lotto 6/49</a></td><td><span class="p3-balls"><span class="p3-b sm d4">44</span><span class="p3-b sm d1">16</span><span class="p3-b sm d4">40</span><span class="p3-b sm d1">19</span><span class="p3-b sm d2">27</span><span class="p3-b sm d3">32</span></span></td><td class="r num">₱78,612,615.50</td><td class="r num">0</td><td><span class="p3-pill p3-roll">Rolled over</span></td></tr>
+<tr><td><a href="https://lottopcsotoday.com/4d-lotto-results/">4D Lotto</a></td><td><span class="p3-balls">9 8 1 4</span></td><td class="r num">₱12,000</td><td class="r num">22</td><td>Won</td></tr>
+</tbody></table>'''
 class SourceTests(unittest.TestCase):
     def parse(self,html,provider):return parse_fallback(html,DAY,provider,urls_for(DAY)[provider])
     def test_nested_numbers_and_agreement(self):
@@ -72,6 +78,58 @@ class SourceTests(unittest.TestCase):
         updated,health=collect_results(old,datetime(2026,11,20,8,tzinfo=PH),fetch=fetch,days=30)
         self.assertEqual([(r['date'],r['game']) for r in updated['draws']],[('2026-11-01','super'),('2026-11-01','ultra')])
         self.assertEqual(updated['draws'][0]['verification'],'two-source agreement')
+    def test_third_source_parser_and_three_way_quorum(self):
+        lpt=self.parse(PCSOTODAY,PCSOTODAY_PROVIDER)
+        self.assertEqual([r['game'] for r in lpt],['ultra','super'])
+        self.assertEqual(lpt[0]['jackpot'],468922422.10);self.assertEqual(lpt[0]['winners'],0)
+        rows,conflicts=corroborate(self.parse(TAYO,0),self.parse(SUMMIT,1),lpt)
+        self.assertEqual([r['game'] for r in rows],['super','ultra']);self.assertEqual(conflicts,[])
+        self.assertTrue(all(len(r['verifiedSources'])==3 for r in rows))
+    def test_one_source_alone_is_unconfirmed(self):
+        rows,conflicts=corroborate(self.parse(TAYO,0),[],[])
+        self.assertEqual(rows,[]);self.assertEqual(conflicts,[])
+    def test_two_sources_suffice_when_the_third_is_down(self):
+        rows,conflicts=corroborate([],self.parse(SUMMIT,1),self.parse(PCSOTODAY,PCSOTODAY_PROVIDER))
+        self.assertEqual([r['game'] for r in rows],['super','ultra']);self.assertEqual(conflicts,[])
+        self.assertTrue(all(r['verification']=='two-source agreement' for r in rows))
+    def test_dissenting_third_source_is_flagged_but_pair_publishes(self):
+        dissent=self.parse(PCSOTODAY.replace('>46<','>45<'),PCSOTODAY_PROVIDER)
+        rows,conflicts=corroborate(self.parse(TAYO,0),self.parse(SUMMIT,1),dissent)
+        self.assertEqual([r['game'] for r in rows],['super','ultra'])
+        self.assertEqual(conflicts,['2026-11-01|ultra'])
+        ultra=next(r for r in rows if r['game']=='ultra');self.assertEqual(len(ultra['verifiedSources']),2)
+    def test_pcsotoday_wrong_heading_is_rejected(self):
+        self.assertEqual(parse_fallback(PCSOTODAY.replace('November 1, 2026','October 31, 2026'),DAY,PCSOTODAY_PROVIDER,urls_for(DAY)[2]),[])
+    def test_pcsotoday_rescues_when_summit_is_unreachable(self):
+        old={'draws':[]}
+        def fetch(url):
+            if url==urls_for(DAY)[0]:return TAYO
+            if url==urls_for(DAY)[2]:return PCSOTODAY
+            raise HTTPError(url,404,'Not Found',{},None)
+        updated,health=collect_results(old,datetime(2026,11,2,8,tzinfo=PH),fetch=fetch,days=1)
+        self.assertEqual([(r['date'],r['game']) for r in updated['draws']],[('2026-11-01','super'),('2026-11-01','ultra')])
+        self.assertEqual(health['status'],'ok');self.assertEqual(health['mode'],'cross-checked fallback')
+        self.assertTrue(any('thesummitexpress' in note for note in health['notes']))
+    def test_evening_watch_waits_for_publication_then_stops_when_ok(self):
+        ok={'status':'ok','conflicts':[]};degraded={'status':'degraded','conflicts':[]}
+        at=lambda h,m:datetime(2026,11,2,h,m,tzinfo=PH)
+        self.assertTrue(watch_should_continue(at(20,30),ok))   # previous day's ok is not enough yet
+        self.assertTrue(watch_should_continue(at(21,44),ok))
+        self.assertFalse(watch_should_continue(at(21,45),ok))
+        self.assertTrue(watch_should_continue(at(21,50),degraded))
+        self.assertFalse(watch_should_continue(at(23,0),degraded))
+        self.assertFalse(watch_should_continue(at(23,30),ok))
+        self.assertFalse(watch_should_continue(at(20,0),degraded))
+        self.assertFalse(watch_should_continue(at(21,50),{'status':'degraded','conflicts':['2026-11-02|ultra']}))
+        self.assertEqual(watch_sleep_seconds(at(22,59),120),60)
+        self.assertEqual(watch_sleep_seconds(at(21,50),120),120)
+    def test_status_file_skips_checked_at_only_churn(self):
+        base={'checkedAt':'2026-11-02T21:50:00+08:00','status':'ok','missingDraws':[],'conflicts':[],'notes':[],'mode':'official'}
+        at=lambda m:datetime(2026,11,2,22,m,tzinfo=PH)
+        self.assertTrue(should_write_status(None,base,at(0)))
+        self.assertFalse(should_write_status(base,{**base,'checkedAt':at(10).isoformat()},at(10)))
+        self.assertTrue(should_write_status(base,{**base,'checkedAt':at(10).isoformat()},datetime(2026,11,2,22,51,tzinfo=PH)))
+        self.assertTrue(should_write_status(base,{**base,'checkedAt':at(2).isoformat(),'missingDraws':[{'date':'2026-11-02','game':'grand'}]},at(2)))
     def test_total_outage_preserves_history_and_reports_failure(self):
         old=json.loads((Path(__file__).parent.parent/'results.json').read_text())
         def fetch(url):raise HTTPError(url,403,'Forbidden',{},None)
