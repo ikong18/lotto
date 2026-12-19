@@ -2690,7 +2690,91 @@
       "jackpot": 25164381.93,
       "winners": 0,
       "source": "https://www.pcso.gov.ph/SearchLottoResult.aspx"
+    },
+    {
+      "date": "2026-12-18",
+      "game": "mega",
+      "numbers": [
+        33,
+        23,
+        38,
+        3,
+        5,
+        41
+      ],
+      "jackpot": 39279793.29,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-18-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-18-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-18-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-18-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-18",
+      "game": "ultra",
+      "numbers": [
+        44,
+        56,
+        14,
+        28,
+        16,
+        19
+      ],
+      "jackpot": 750630078.9,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-18-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-18-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-18-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-18-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-19",
+      "game": "grand",
+      "numbers": [
+        32,
+        55,
+        15,
+        53,
+        47,
+        10
+      ],
+      "jackpot": 55120587.47,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-19-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-19-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-19-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-19-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-19",
+      "game": "lotto",
+      "numbers": [
+        28,
+        20,
+        15,
+        41,
+        2,
+        8
+      ],
+      "jackpot": 55060963.68,
+      "winners": 1,
+      "source": "https://lottotayo.ph/results/december-19-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-19-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-19-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-19-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-18T13:21:51.854166+08:00"
+  "updatedAt": "2026-12-20T01:10:50.279026+08:00"
 }
