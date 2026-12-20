@@ -1,12 +1,11 @@
 {
-  "checkedAt": "2026-12-20T01:12:30.753456+08:00",
+  "checkedAt": "2026-12-20T09:59:45.976444+08:00",
   "status": "ok",
   "mode": "cross-checked fallback",
   "missingDraws": [],
   "conflicts": [],
   "notes": [
-    "PCSO unavailable: HTTPError 403",
-    "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-19-2026.html: HTTPError"
+    "PCSO unavailable: HTTPError 403"
   ],
   "latestByGame": {
     "ultra": "2026-12-18",
