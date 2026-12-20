@@ -2774,7 +2774,49 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-19-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-20",
+      "game": "super",
+      "numbers": [
+        46,
+        42,
+        19,
+        39,
+        20,
+        13
+      ],
+      "jackpot": 25267539.32,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-20-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-20-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-20-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-20-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-20",
+      "game": "ultra",
+      "numbers": [
+        55,
+        12,
+        47,
+        9,
+        38,
+        53
+      ],
+      "jackpot": 769130997.43,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-20-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-20-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-20-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-20-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-20T01:10:50.279026+08:00"
+  "updatedAt": "2026-12-21T00:49:34.840998+08:00"
 }
