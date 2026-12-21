@@ -2816,7 +2816,49 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-20-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-21",
+      "game": "grand",
+      "numbers": [
+        14,
+        39,
+        31,
+        5,
+        9,
+        1
+      ],
+      "jackpot": 59962516.79,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-21-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-21-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-21-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-21-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-21",
+      "game": "mega",
+      "numbers": [
+        45,
+        21,
+        13,
+        22,
+        8,
+        7
+      ],
+      "jackpot": 44216540.77,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-21-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-21-2026",
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-21-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-21-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-21T00:49:34.840998+08:00"
+  "updatedAt": "2026-12-22T04:47:34.580281+08:00"
 }
