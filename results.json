@@ -2918,7 +2918,47 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-22-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-23",
+      "game": "grand",
+      "numbers": [
+        23,
+        20,
+        30,
+        46,
+        34,
+        7
+      ],
+      "jackpot": 64837544.99,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-23-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-23-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-23-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-23",
+      "game": "mega",
+      "numbers": [
+        22,
+        8,
+        18,
+        33,
+        11,
+        34
+      ],
+      "jackpot": 49217769.6,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-23-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-23-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-23-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-22T22:21:28.969571+08:00"
+  "updatedAt": "2026-12-23T22:02:03.537046+08:00"
 }
