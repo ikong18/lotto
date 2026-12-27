@@ -3082,7 +3082,47 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-26-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-27",
+      "game": "super",
+      "numbers": [
+        33,
+        1,
+        44,
+        46,
+        12,
+        16
+      ],
+      "jackpot": 31980532.22,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-27-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-27-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-27-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-27",
+      "game": "ultra",
+      "numbers": [
+        36,
+        15,
+        43,
+        42,
+        50,
+        2
+      ],
+      "jackpot": 500196419.56,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-27-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-27-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-27-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-26T21:59:17.794201+08:00"
+  "updatedAt": "2026-12-27T21:46:06.338376+08:00"
 }
