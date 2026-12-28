@@ -3122,7 +3122,47 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-27-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-28",
+      "game": "grand",
+      "numbers": [
+        36,
+        5,
+        24,
+        15,
+        53,
+        17
+      ],
+      "jackpot": 74782628.49,
+      "winners": 0,
+      "source": "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-28-2026.html",
+      "verifiedSources": [
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-28-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-28-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-28",
+      "game": "mega",
+      "numbers": [
+        18,
+        2,
+        4,
+        27,
+        10,
+        41
+      ],
+      "jackpot": 57551606.78,
+      "winners": 2,
+      "source": "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-28-2026.html",
+      "verifiedSources": [
+        "https://www.thesummitexpress.com/2026/12/pcso-lotto-result-today-december-28-2026.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-28-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-27T21:46:06.338376+08:00"
+  "updatedAt": "2026-12-29T00:57:10.651025+08:00"
 }
