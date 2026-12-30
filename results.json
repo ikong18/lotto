@@ -3225,7 +3225,47 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-29-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-30",
+      "game": "grand",
+      "numbers": [
+        42,
+        39,
+        44,
+        10,
+        7,
+        55
+      ],
+      "jackpot": 80522572.43,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-30-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-30-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-30-2026/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2026-12-30",
+      "game": "mega",
+      "numbers": [
+        8,
+        15,
+        24,
+        27,
+        11,
+        18
+      ],
+      "jackpot": 15000000.0,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/december-30-2026",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/december-30-2026",
+        "https://lottopcsotoday.com/pcso-lotto-results-december-30-2026/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-29T23:13:38.246103+08:00"
+  "updatedAt": "2026-12-30T22:31:52.732533+08:00"
 }
