@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T11:44:23.540974+08:00",
+  "checkedAt": "2026-12-31T22:43:38.926459+08:00",
   "status": "ok",
   "mode": "cross-checked fallback",
   "missingDraws": [],
@@ -10,8 +10,8 @@
   "latestByGame": {
     "ultra": "2026-12-29",
     "grand": "2026-12-30",
-    "super": "2026-12-29",
+    "super": "2026-12-31",
     "mega": "2026-12-30",
-    "lotto": "2026-12-29"
+    "lotto": "2026-12-31"
   }
 }
