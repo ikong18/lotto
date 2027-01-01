@@ -3306,7 +3306,49 @@
         "https://lottopcsotoday.com/pcso-lotto-results-december-31-2026/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2027-01-01",
+      "game": "mega",
+      "numbers": [
+        9,
+        32,
+        30,
+        39,
+        33,
+        40
+      ],
+      "jackpot": 15000000.0,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/january-1-2027",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/january-1-2027",
+        "https://www.thesummitexpress.com/2027/01/pcso-lotto-result-today-january-1-2027.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-january-1-2027/"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2027-01-01",
+      "game": "ultra",
+      "numbers": [
+        10,
+        24,
+        22,
+        40,
+        50,
+        4
+      ],
+      "jackpot": 500527079.94,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/january-1-2027",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/january-1-2027",
+        "https://www.thesummitexpress.com/2027/01/pcso-lotto-result-today-january-1-2027.html",
+        "https://lottopcsotoday.com/pcso-lotto-results-january-1-2027/"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2026-12-31T22:43:38.926459+08:00"
+  "updatedAt": "2027-01-01T23:09:30.512531+08:00"
 }
