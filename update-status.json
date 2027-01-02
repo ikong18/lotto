@@ -1,12 +1,11 @@
 {
-  "checkedAt": "2027-01-02T21:54:47.400558+08:00",
+  "checkedAt": "2027-01-03T01:53:51.364131+08:00",
   "status": "ok",
   "mode": "cross-checked fallback",
   "missingDraws": [],
   "conflicts": [],
   "notes": [
-    "PCSO unavailable: HTTPError 403",
-    "https://lottopcsotoday.com/pcso-lotto-results-january-2-2027/: HTTPError"
+    "PCSO unavailable: HTTPError 403"
   ],
   "latestByGame": {
     "ultra": "2027-01-01",
