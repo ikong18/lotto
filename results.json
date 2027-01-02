@@ -3348,7 +3348,47 @@
         "https://lottopcsotoday.com/pcso-lotto-results-january-1-2027/"
       ],
       "verification": "two-source agreement"
+    },
+    {
+      "date": "2027-01-02",
+      "game": "grand",
+      "numbers": [
+        18,
+        14,
+        9,
+        47,
+        53,
+        46
+      ],
+      "jackpot": 85564640.55,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/january-2-2027",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/january-2-2027",
+        "https://www.thesummitexpress.com/2027/01/pcso-lotto-result-today-january-2-2027.html"
+      ],
+      "verification": "two-source agreement"
+    },
+    {
+      "date": "2027-01-02",
+      "game": "lotto",
+      "numbers": [
+        30,
+        4,
+        2,
+        12,
+        20,
+        37
+      ],
+      "jackpot": 22525253.64,
+      "winners": 0,
+      "source": "https://lottotayo.ph/results/january-2-2027",
+      "verifiedSources": [
+        "https://lottotayo.ph/results/january-2-2027",
+        "https://www.thesummitexpress.com/2027/01/pcso-lotto-result-today-january-2-2027.html"
+      ],
+      "verification": "two-source agreement"
     }
   ],
-  "updatedAt": "2027-01-01T23:09:30.512531+08:00"
+  "updatedAt": "2027-01-02T21:54:47.400558+08:00"
 }
